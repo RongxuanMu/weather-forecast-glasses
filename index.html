@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <title>Weather Forecast</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="home" class="screen">
+      <header class="header">
+        <h1>Weather</h1>
+        <span class="header-meta" id="location-label">Loading...</span>
+      </header>
+
+      <div class="content" id="main-content">
+        <div id="loading" class="loading-container hidden">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Fetching forecast...</div>
+        </div>
+
+        <div id="error" class="error-container hidden">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-message">Could not load weather</div>
+          <button class="nav-item focusable" data-action="refresh">Try Again</button>
+        </div>
+
+        <div id="weather-panel" class="hidden">
+          <section class="current-weather focusable" tabindex="0" data-action="refresh">
+            <div class="current-icon" id="current-icon">&#9728;</div>
+            <div class="current-main">
+              <div class="current-temp" id="temp">--&deg;</div>
+              <div class="current-condition" id="condition">--</div>
+            </div>
+            <div class="current-meta">
+              <div class="meta-row">
+                <span class="meta-label">Wind</span>
+                <span class="meta-value" id="wind">--</span>
+              </div>
+            </div>
+          </section>
+
+          <h2 class="section-title">5-Day Forecast</h2>
+          <div id="forecast-list" class="list-container forecast-list"></div>
+        </div>
+      </div>
+
+      <nav class="nav-bar">
+        <button class="nav-item focusable" data-action="use-location">&#128205; My Location</button>
+        <button class="nav-item focusable primary" data-action="refresh">&#8635; Refresh</button>
+      </nav>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
